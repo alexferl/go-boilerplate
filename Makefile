@@ -1,6 +1,13 @@
-.PHONY: dev audit cover cover-html fmt lint pre-commit run test bench tidy update-deps docker-build docker-run
+.DEFAULT_GOAL := help
 
-.DEFAULT: help
+.PHONY: help dev audit cover cover-html fmt lint pre-commit run test bench tidy update-deps docker-build docker-run
+
+GOTESTSUM := go run gotest.tools/gotestsum@v1.13.0 -f testname -- ./... -race -count=1
+TESTFLAGS := -shuffle=on
+COVERFLAGS := -covermode=atomic
+GOLANGCI_LINT := go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
+GOVULNCHECK := go run golang.org/x/vuln/cmd/govulncheck@v1.10.0
+
 help:
 	@echo "make dev"
 	@echo "	setup development environment"
@@ -31,11 +38,6 @@ help:
 	@echo "make docker-run"
 	@echo "	run docker image"
 
-GOTESTSUM := go run gotest.tools/gotestsum@latest -f testname -- ./... -race -count=1
-TESTFLAGS := -shuffle=on
-COVERFLAGS := -covermode=atomic
-GOLANGCI_LINT := go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.11.4
-
 check-pre-commit:
 ifeq (, $(shell which pre-commit))
 	$(error "pre-commit not in $(PATH), pre-commit (https://pre-commit.com) is required")
@@ -46,7 +48,7 @@ dev: check-pre-commit
 
 audit:
 	go mod verify
-	go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+	$(GOVULNCHECK) ./...
 
 cover:
 	$(GOTESTSUM) $(TESTFLAGS) $(COVERFLAGS)

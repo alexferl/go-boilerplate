@@ -1,25 +1,28 @@
-FROM golang:1.26-alpine AS builder
-LABEL maintainer="Alexandre Ferland <me@alexferl.com>"
+# syntax=docker/dockerfile:1
+
+FROM golang:1.27-alpine AS builder
 
 WORKDIR /build
 
 RUN apk add --no-cache git
 
 RUN addgroup -g 65532 -S nonroot && \
-    adduser  -u 65532 -S -D -G nonroot -s /sbin/nologin nonroot
+    adduser -u 65532 -S -D -G nonroot -s /sbin/nologin nonroot
 
 COPY go.mod go.sum ./
-RUN go mod download
+RUN --mount=type=cache,target=/go/pkg/mod \
+    go mod download
 
 COPY . .
 
 ARG GOOS=linux
 ARG GOARCH=amd64
+ARG CGO_ENABLED=0
 
-ENV GOOS=$GOOS
-ENV GOARCH=$GOARCH
-
-RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /build/app ./cmd/app
+RUN --mount=type=cache,target=/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=${CGO_ENABLED} GOOS=${GOOS} GOARCH=${GOARCH} \
+    go build -trimpath -ldflags="-s -w" -o /build/app ./cmd/app
 
 FROM scratch
 
