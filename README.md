@@ -1,7 +1,7 @@
 # go-boilerplate
 
 [![CI](https://github.com/alexferl/go-boilerplate/actions/workflows/test.yaml/badge.svg)](https://github.com/alexferl/go-boilerplate/actions/workflows/test.yaml)
-[![codecov](https://coveralls.io/repos/github/alexferl/go-boilerplate/badge.svg?branch=master)](https://coveralls.io/github/alexferl/go-boilerplate?branch=master)
+[![Coverage](https://coveralls.io/repos/github/alexferl/go-boilerplate/badge.svg?branch=master)](https://coveralls.io/github/alexferl/go-boilerplate?branch=master)
 [![Release](https://img.shields.io/github/v/release/alexferl/go-boilerplate)](https://github.com/alexferl/go-boilerplate/releases/latest)
 
 A minimalistic, batteries-included Go boilerplate.
