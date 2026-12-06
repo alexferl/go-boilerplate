@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/alexferl/go-boilerplate/actions/workflows/test.yaml/badge.svg)](https://github.com/alexferl/go-boilerplate/actions/workflows/test.yaml)
 [![codecov](https://coveralls.io/repos/github/alexferl/go-boilerplate/badge.svg?branch=master)](https://coveralls.io/github/alexferl/go-boilerplate?branch=master)
-[![Go Report Card](https://goreportcard.com/badge/github.com/alexferl/go-boilerplate)](https://goreportcard.com/report/github.com/alexferl/go-boilerplate)
+[![Release](https://img.shields.io/github/v/release/alexferl/go-boilerplate)](https://github.com/alexferl/go-boilerplate/releases/latest)
 
 A minimalistic, batteries-included Go boilerplate.
 
