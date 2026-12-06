@@ -45,6 +45,7 @@ make help
 | `test` | Runs tests on Linux and macOS with coverage |
 | `pre-commit` | Runs all pre-commit hooks |
 | `codeql` | Static security analysis |
+| `release` | Creates a GitHub Release when a `v*.*.*` tag is pushed |
 
 ## License
 
