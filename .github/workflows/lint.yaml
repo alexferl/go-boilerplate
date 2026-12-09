@@ -33,3 +33,9 @@ jobs:
         with:
           version: v2.15.0
           only-new-issues: true
+
+      # go fix applies the toolchain's modernize analyzers. -diff exits
+      # non-zero when anything is still fixable, so this fails the job instead
+      # of letting the fixes pile up until someone runs go fix by hand.
+      - name: Check for pending go fix changes
+        run: go fix -diff ./...
