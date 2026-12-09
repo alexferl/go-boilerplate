@@ -1,10 +1,10 @@
-# go-boilerplate
+# go-starter
 
-[![CI](https://github.com/alexferl/go-boilerplate/actions/workflows/test.yaml/badge.svg)](https://github.com/alexferl/go-boilerplate/actions/workflows/test.yaml)
-[![Coverage](https://coveralls.io/repos/github/alexferl/go-boilerplate/badge.svg?branch=master)](https://coveralls.io/github/alexferl/go-boilerplate?branch=master)
-[![Release](https://img.shields.io/github/v/release/alexferl/go-boilerplate)](https://github.com/alexferl/go-boilerplate/releases/latest)
+[![CI](https://github.com/alexferl/go-starter/actions/workflows/test.yaml/badge.svg)](https://github.com/alexferl/go-starter/actions/workflows/test.yaml)
+[![Coverage](https://coveralls.io/repos/github/alexferl/go-starter/badge.svg?branch=master)](https://coveralls.io/github/alexferl/go-starter?branch=master)
+[![Release](https://img.shields.io/github/v/release/alexferl/go-starter)](https://github.com/alexferl/go-starter/releases/latest)
 
-A minimalistic, batteries-included Go boilerplate.
+A minimalistic, batteries-included Go starter.
 
 Includes:
 
@@ -26,7 +26,7 @@ Includes:
 ## Using
 
 ```shell
-git clone https://github.com/alexferl/go-boilerplate.git myapp
+git clone https://github.com/alexferl/go-starter.git myapp
 cd myapp
 make dev
 ```
