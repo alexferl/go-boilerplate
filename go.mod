@@ -1,4 +1,4 @@
-module github.com/alexferl/go-boilerplate
+module github.com/alexferl/go-starter
 
 go 1.27.0
 

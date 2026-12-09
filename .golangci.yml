@@ -78,9 +78,9 @@ formatters:
     - goimports
   settings:
     gofumpt:
-      module-path: github.com/alexferl/go-boilerplate
+      module-path: github.com/alexferl/go-starter
     goimports:
       local-prefixes:
-        - github.com/alexferl/go-boilerplate
+        - github.com/alexferl/go-starter
   exclusions:
     generated: lax
